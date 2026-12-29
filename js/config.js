@@ -3,6 +3,7 @@ const CONFIG = {
   // How orders reach the bakery:
   //  "dm"       writes the order out, ready to paste into an Instagram DM (works with no setup)
   //  "form"     sends it to formEndpoint (e.g. a free Formspree address), which emails it to you
+  //  "google"   sends it straight to a Google Form (run google-form-setup.gs once, then paste the googleForm line it prints)
   //  "whatsapp" opens WhatsApp with the order written out (needs whatsapp)
   //  "link"     sends people to bookingUrl       "embed" shows bookingUrl inside the page
   // If a mode's setting is missing, the site falls back to "dm".
@@ -13,6 +14,7 @@ const CONFIG = {
   email: "",
   formEndpoint: "",    // e.g. "https://formspree.io/f/xxxxxxx"
   bookingUrl: "",
+  googleForm: { id: "", order: "", total: "", date: "", name: "", mobile: "", notes: "" },
 
   delivery: false,     // true = offer delivery as well as collection
   noticeDays: 3,       // working days' notice

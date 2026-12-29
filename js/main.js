@@ -5,7 +5,7 @@ const items = {};
 for (const [group, list] of Object.entries(MENU)) for (const i of list) items[i.id] = { ...i, group };
 
 // The mode actually used: falls back to Instagram DM if its setting is empty
-const need = { form: CONFIG.formEndpoint, whatsapp: CONFIG.whatsapp, link: CONFIG.bookingUrl, embed: CONFIG.bookingUrl };
+const need = { google: CONFIG.googleForm.id, form: CONFIG.formEndpoint, whatsapp: CONFIG.whatsapp, link: CONFIG.bookingUrl, embed: CONFIG.bookingUrl };
 const mode = need[CONFIG.bookingMode] ? CONFIG.bookingMode : "dm";
 const fields = ["date", "name", "mobile", "address", "notes"];
 let cart = {}; // "og|4": 2
@@ -80,9 +80,10 @@ $("date-note").textContent = `The earliest is ${nice(earliest())}.`;
 // ---- Form
 const delivering = () => CONFIG.delivery && $("m-deliver").checked;
 $("fulfil").addEventListener("change", () => { $("addr-box").hidden = !delivering(); save(); });
-$("send").textContent = { dm: "Prepare my order", form: "Send my order", whatsapp: "Send on WhatsApp", link: "Continue to order", embed: "" }[mode];
+$("send").textContent = { dm: "Prepare my order", google: "Place my order", form: "Send my order", whatsapp: "Send on WhatsApp", link: "Continue to order", embed: "" }[mode];
 $("send-note").textContent = {
   dm: "We'll write your order out for you to send as an Instagram message. Nothing is paid now.",
+  google: "Nothing is paid now. We'll be in touch to arrange payment.",
   form: "Nothing is paid now. We'll be in touch to arrange payment.",
   whatsapp: "Opens WhatsApp with your order written out. Nothing is paid now.", link: "", embed: "" }[mode];
 if (mode === "embed") {
@@ -124,6 +125,27 @@ $("form").addEventListener("submit", async e => {
   const err = $("error").textContent = check();
   if (err) return;
   const msg = message();
+  if (mode === "google") {
+    const g = CONFIG.googleForm, day = $("date").value, body = new URLSearchParams();
+    const put = (q, v) => q && body.append(q, v);
+    put(g.order, lines().map(l => `${l.q} x ${l.name} (box of ${l.n}): £${l.cost}`).join("\n"));
+    put(g.total, "£" + sum());
+    put(g.date, `${delivering() ? "Delivery" : "Collection"}, ${nice(day)} ${day.slice(0, 4)}`);
+    put(g.name, $("name").value.trim());
+    put(g.mobile, $("mobile").value.trim());
+    put(g.notes, [delivering() && "Address: " + $("address").value.trim(), $("notes").value.trim()].filter(Boolean).join("\n"));
+    const label = $("send").textContent;
+    $("send").disabled = true; $("send").textContent = "Sending...";
+    try {
+      // Google doesn't let a website read its reply, so this only fails if the connection does
+      await fetch(`https://docs.google.com/forms/d/e/${g.id}/formResponse`, { method: "POST", mode: "no-cors", body });
+      const summary = `<div class="sent">${lines().map(l => `<p>${l.q} × ${esc(l.name)}, box of ${l.n}</p>`).join("")}<p><b>£${sum()}, for ${nice(day)}</b></p></div>`;
+      cart = {}; $("form").reset(); $("addr-box").hidden = true; draw();
+      finish("Thank you, your order is in", `We'll be in touch about payment, and your order is confirmed within 24 hours of paying. Not heard from us? <a href="https://ig.me/m/${esc(CONFIG.instagram)}">Message us on Instagram</a>.`, summary);
+    } catch { $("error").textContent = "That didn't send. Check your connection and try again, or message us on Instagram."; }
+    $("send").disabled = false; $("send").textContent = label;
+    return;
+  }
   if (mode === "form") {
     $("send").disabled = true;
     try {

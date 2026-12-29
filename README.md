@@ -11,7 +11,7 @@ A one-page site with no build step. Open `index.html` to view it.
 | Other wording | `index.html` |
 | Colours and fonts | the `:root` block at the top of `css/style.css` |
 
-After any edit, raise the `?v=` number (for example `?v=7` to `?v=8`) on the CSS and JS links in `index.html`, so visitors get the new version.
+After any edit, raise the `?v=` number (for example `?v=8` to `?v=9`) on the CSS and JS links in `index.html`, so visitors get the new version.
 
 ## Before launch
 
@@ -47,6 +47,22 @@ These are cropped from Instagram screenshots, so replace them with originals:
 | `og-salt-bread.webp`, `sausage.webp`, `scallion-pork-floss.webp` | about 600 px, transparent | Salt breads |
 | `chocolate-coffee-bun.jpg` | 600 x 600 | Festive menu |
 | `special-bolo-bao.jpg`, `special-sweetcorn.jpg` | 1210 x 1411 | About |
+
+## Getting orders in a Google Form
+
+Customers stay on the website. Pressing "Place my order" adds a response to your Google Form and spreadsheet, and emails you.
+
+1. Sign in to the bakery's Google account and open script.google.com. Create a new project.
+2. Delete what's there, paste in everything from `google-form-setup.gs`, and press Run on `setUp`. Google asks you to allow it.
+3. Open the Execution log. Copy the `bookingMode` and `googleForm` lines it prints over the same two lines in `js/config.js`.
+4. Open the form link from the log in a private window. If it asks you to sign in, open the form's Publish settings and let anyone with the link respond.
+5. Put the site online and place a test order. Check it reaches the spreadsheet and your inbox.
+
+Good to know:
+- Google doesn't tell a website whether it accepted a response. If the form is closed or its access changes, customers would still see "Thank you". Place a test order after any change to the form.
+- Don't delete or replace the form's questions, make them required, or turn on sign-in or email collection. Renaming a question is fine.
+- Totals are worked out in the customer's browser, so check them before asking for payment.
+- The form holds names and mobile numbers. Tell customers how you use them, and delete old orders you no longer need.
 
 ## Getting orders by email
 
