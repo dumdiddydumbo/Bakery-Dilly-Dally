@@ -130,21 +130,21 @@ footer img{border-radius:50%;box-shadow:0 0 0 3px var(--cream)}
 
 /* Large screens: use more of the width, with everything bigger to match */
 @media(min-width:1500px){
-  :root{--wrap:clamp(1300px,80vw,1960px)}
+  :root{--wrap:clamp(1200px,64vw,1560px)}
   body{font-size:20px}.small,.hero p.small,figcaption,.line small{font-size:17px}
-  h1{font-size:clamp(52px,3.6vw,92px)}h2{font-size:clamp(48px,2.9vw,68px)}h3{font-size:clamp(28px,1.6vw,38px)}
+  h1{font-size:clamp(52px,3vw,73px)}h2{font-size:clamp(46px,2.5vw,60px)}h3{font-size:clamp(28px,1.6vw,38px)}
   #about h2{font-size:clamp(40px,2.4vw,56px)}
   .hero{padding-top:36px}
   .hero .wrap{grid-template-columns:1.1fr 1fr;gap:4vw}
   .hero>.wrap>img{width:min(100%,82vh,820px);justify-self:end}
   .hero p,.lead,ol,summary{font-size:22px}.brand{font-size:22px}nav a{font-size:19px}
   .btn{font-size:21px;min-height:62px;padding:12px 36px;border-radius:31px}
-  .hero,#menu{--cat-w:clamp(160px,9vw,210px)}
-  .card .pic{height:330px;background-size:320px 320px}.card .pic img{max-height:320px}
+  .hero,#menu{--cat-w:clamp(150px,7.5vw,180px)}
+  .card .pic{height:280px;background-size:270px 270px}.card .pic img{max-height:270px}
   .buy button{font-size:18px;min-height:48px}.row b{font-size:21px}
   .row{grid-template-columns:104px 1fr auto}.row .ph{width:104px;height:104px}
   .ph.big{height:240px}
-  #how .wrap{grid-template-columns:minmax(0,480px) 1fr}
+  #how .wrap{grid-template-columns:minmax(0,420px) 1fr}
   #about .wrap{grid-template-columns:1.7fr 1fr 1fr;gap:48px}
   footer img{width:140px}
 }

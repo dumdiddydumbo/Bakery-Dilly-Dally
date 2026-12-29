@@ -11,7 +11,7 @@ A one-page site with no build step. Open `index.html` to view it.
 | Other wording | `index.html` |
 | Colours and fonts | the `:root` block at the top of `css/style.css` |
 
-After any edit, raise the `?v=` number (for example `?v=8` to `?v=9`) on the CSS and JS links in `index.html`, so visitors get the new version.
+After any edit, raise the `?v=` number (for example `?v=9` to `?v=10`) on the CSS and JS links in `index.html`, so visitors get the new version.
 
 ## Before launch
 
